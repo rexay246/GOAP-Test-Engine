@@ -2239,7 +2239,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FoodStorage
   startingFoodCount: 5
   maxFoodCount: 20
-  currentFood: 0
+  currentFood: 20
 --- !u!4 &1671693280 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8087789934572501281, guid: dfbd31066c4c55644a1f9bb420dad793, type: 3}

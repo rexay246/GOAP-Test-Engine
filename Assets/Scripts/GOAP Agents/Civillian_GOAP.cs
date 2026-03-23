@@ -47,12 +47,12 @@ public class Civillian_GOAP : GoapAgent, IDamageable
         factory.AddBelief("AgentHealthLow", () => health < 30);
         factory.AddBelief("AgentIsHealthy", () => health >= 50);
         factory.AddBelief("AgentStaminaLow", () => stamina < 10);
-        factory.AddBelief("AgentIsRested", () => stamina >= 50);
+        factory.AddBelief("AgentIsRested", () => stamina >= 60);
 
         factory.AddBelief("AgentIsSafe", () => !chaseSensor.Target);
         factory.AddLocationBelief("AgentAtHospital", 3f, hospital);
 
-        factory.AddBelief("StorageIsFull", () => foodStorage.isFull());
+        factory.AddBelief("StorageNeedsFood", () => foodStorage.isFull());
         factory.AddBelief("HasCollectedFood", () => pickedUpFood);
         factory.AddBelief("NeedsFood", () => !pickedUpFood);
 
@@ -123,6 +123,7 @@ public class Civillian_GOAP : GoapAgent, IDamageable
         actions.Add(new AgentAction.Builder("MoveToFields")
             .WithStrategy(new MoveStrategy(navMeshAgent, () => fieldOfFood.position))
             .AddPreconditions(beliefs["NeedsFood"])
+            .AddPreconditions(beliefs["StorageNeedsFood"])
             .AddEffect(beliefs["AgentAtField"])
             .Build());
 
@@ -234,11 +235,13 @@ public class Civillian_GOAP : GoapAgent, IDamageable
     {
         chaseSensor.OnTargetChanged += HandleTargetChanged;
         guardSensor.OnTargetChanged += HandleTargetChanged;
+        foodStorage.OnStorageFull += HandleStorageFull;
     }
     void OnDisable()
     {
         chaseSensor.OnTargetChanged -= HandleTargetChanged;
         guardSensor.OnTargetChanged -= HandleTargetChanged;
+        foodStorage.OnStorageFull -= HandleStorageFull;
     }
 
     void HandleTargetChanged()
@@ -246,6 +249,13 @@ public class Civillian_GOAP : GoapAgent, IDamageable
         Debug.Log("Target changed, clearing current action and goal");
         currentAction = null;
         currentGoal = null;
+    }
+
+    void HandleStorageFull()
+    {
+        currentAction = null;
+        currentGoal = null;
+        pickedUpFood = false;
     }
 
     protected override void Update()

@@ -53,12 +53,12 @@ public class Guard_GOAP : GoapAgent, IDamageable
 
         factory.AddBelief("CivillianInDanger", () => {
             return FindObjectsByType<Civillian_GOAP>(FindObjectsSortMode.None)
-                .Any(c => c != null && (c.health < 50 || (c.GetComponent<Sensor>()?.Target ?? false)));
+                .Any(c => c != null && (c.health < 80 || (c.GetComponent<Sensor>()?.Target ?? false)));
         });
 
-        factory.AddLocationBelief("CivillianDangerLocation", 20f, () => {
+        factory.AddLocationBelief("CivillianDangerLocation", 100f, () => {
             var threatenedCiv = FindObjectsByType<Civillian_GOAP>(FindObjectsSortMode.None)
-                .Where(c => c != null && c.alive && (c.health < 50 || (c.GetComponent<Sensor>()?.Target ?? false)))
+                .Where(c => c != null && c.alive && (c.health < 80 || (c.GetComponent<Sensor>()?.Target ?? false)))
                 .OrderBy(c => Vector3.Distance(transform.position, c.transform.position))
                 .FirstOrDefault();
 

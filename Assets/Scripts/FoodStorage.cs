@@ -7,6 +7,8 @@ public class FoodStorage : MonoBehaviour
     [SerializeField] private float maxFoodCount = 100;
     [SerializeField] private float currentFood;
 
+    public event Action OnStorageFull = delegate { };
+
     private void Start()
     {
         currentFood = startingFoodCount;
@@ -16,6 +18,10 @@ public class FoodStorage : MonoBehaviour
     {
         currentFood += addAmount;
         currentFood = Mathf.Clamp(currentFood, 0, maxFoodCount);
+        if (currentFood == maxFoodCount)
+        {
+            OnStorageFull.Invoke();   
+        }
     }
 
     public bool eatFood(float eatAmount = 1)

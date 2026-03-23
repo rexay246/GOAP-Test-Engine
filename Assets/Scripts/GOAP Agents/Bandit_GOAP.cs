@@ -187,7 +187,7 @@ public class Bandit_GOAP : GoapAgent, IDamageable
         if (currentAction != null &&
             currentAction.Name == "Rest")
         {
-            health += 5;
+            health += 10;
             stamina += 20;
         }
         stamina = Mathf.Clamp(stamina, 0, 100);
