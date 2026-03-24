@@ -151,6 +151,13 @@ public class GoapAgent : MonoBehaviour
         StartCoroutine(ShrinkAndDestroy(animations.GetAnimationLength(animations.dieClip)));
     }
 
+    protected virtual void Hit()
+    {
+        currentAction = null;
+        currentGoal = null;
+        animations.GetHit();
+    }
+
     private IEnumerator ShrinkAndDestroy(float duration)
     {
         Vector3 initialScale = transform.localScale;

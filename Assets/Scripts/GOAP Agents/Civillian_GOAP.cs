@@ -58,7 +58,7 @@ public class Civillian_GOAP : GoapAgent, IDamageable
         factory.AddBelief("AgentIdle", () => !navMeshAgent.hasPath);
         factory.AddBelief("AgentMoving", () => navMeshAgent.hasPath);
         factory.AddBelief("AgentHealthLow", () => health < 30);
-        factory.AddBelief("AgentIsHealthy", () => health >= 50);
+        factory.AddBelief("AgentIsHealthy", () => health >= 80);
         factory.AddBelief("AgentStaminaLow", () => stamina < 10);
         factory.AddBelief("AgentIsRested", () => stamina >= 60);
 
@@ -86,7 +86,10 @@ public class Civillian_GOAP : GoapAgent, IDamageable
 
         actions.Add(new AgentAction.Builder("Relax")
             .WithStrategy(new IdleStrategy(1))
+            .AddPreconditions(beliefs["AgentIsSafe"])
             .AddEffect(beliefs["Nothing"])
+            .AddEffect(beliefs["AgentIsHealthy"])
+            .WithCost(2)
             .Build());
 
         actions.Add(new AgentAction.Builder("Wander Around")
@@ -97,7 +100,8 @@ public class Civillian_GOAP : GoapAgent, IDamageable
 
         actions.Add(new AgentAction.Builder("MoveToHospital")
             .WithStrategy(new MoveStrategy(navMeshAgent, () => hospital.position))
-            .AddEffect(beliefs["AgentAtHospital"])
+            .AddPreconditions(beliefs["AgentIsSafe"])
+            .AddEffect(beliefs["AgentAtHospital"])            
             .Build());
 
         actions.Add(new AgentAction.Builder("Recover")
@@ -202,8 +206,9 @@ public class Civillian_GOAP : GoapAgent, IDamageable
 
     void UpdateStats()
     {
-        if (currentAction != null &&
-            (currentGoal.Name == "StayAlive" || currentGoal.Name == "NotDying"))
+        if (currentAction != null && 
+            (currentGoal.Name == "StayAlive" || currentGoal.Name == "NotDying") &&
+            beliefs["AgentIsRested"].Evaluate())
         {
             stamina -= 20;
             navMeshAgent.speed = runSpeed;
@@ -282,6 +287,7 @@ public class Civillian_GOAP : GoapAgent, IDamageable
         if (health <= 0) return;
         health -= amount;
         health = Mathf.Clamp(health, 0, 100);
+        Hit();
         if (health <= 0)
         {
             Die();

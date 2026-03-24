@@ -222,6 +222,7 @@ public class Guard_GOAP : GoapAgent, IDamageable
         if (health <= 0) return;
         health -= amount;
         health = Mathf.Clamp(health, 0, 100);
+        Hit();
         if (health <= 0)
         {
             Die();

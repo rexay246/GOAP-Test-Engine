@@ -73,6 +73,7 @@ public class Bandit_GOAP : GoapAgent, IDamageable
         factory.AddBelief("IsSafe", () => false);
 
         factory.AddLocationBelief("ClosestCivillianLocation", 100f, () => {
+            civillians = FindObjectsByType<Civillian_GOAP>(FindObjectsSortMode.None);
             var closest = civillians
                 .Where(c => c != null && c.health > 0)
                 .OrderBy(c => Vector3.Distance(transform.position, c.transform.position))
@@ -80,7 +81,7 @@ public class Bandit_GOAP : GoapAgent, IDamageable
             return closest != null ? closest.transform.position : Vector3.zero;
         });
 
-        factory.AddBelief("CivillianExists", () => civillians.Length > 0);
+        factory.AddBelief("CivillianExists", () => FindObjectsByType<Civillian_GOAP>(FindObjectsSortMode.None).Length > 0);
     }
 
     protected override void SetupActions()
@@ -108,6 +109,7 @@ public class Bandit_GOAP : GoapAgent, IDamageable
             .WithStrategy(new MoveStrategy(navMeshAgent, () => beliefs["ClosestCivillianLocation"].Location))
             .AddPreconditions(beliefs["ClosestCivillianLocation"])
             .AddPreconditions(beliefs["AgentIsHealthy"])
+            .AddPreconditions(beliefs["CivillianExists"])
             .AddEffect(beliefs["AgentInCivilianAttackRange"])
             .Build());
 
@@ -222,6 +224,7 @@ public class Bandit_GOAP : GoapAgent, IDamageable
         if (health <= 0) return;
         health -= amount;
         health = Mathf.Clamp(health, 0, 100);
+        Hit();
         if (health <= 0)
         {
             Die();
