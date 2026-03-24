@@ -61,7 +61,7 @@ public class Bandit_GOAP : GoapAgent, IDamageable
         factory.AddBelief("AgentHealthLow", () => health < 50);
         factory.AddBelief("AgentIsHealthy", () => health >= 80);
         factory.AddBelief("AgentStaminaLow", () => stamina < 10);
-        factory.AddBelief("AgentIsRested", () => stamina >= 50);
+        factory.AddBelief("AgentIsRested", () => stamina >= 10);
 
         factory.AddSensorBelief("AgentDetectedGuard", guardDectectorSensor);
         factory.AddSensorBelief("AgentInCivilianAttackRange", attackCivillianSensor);
@@ -182,7 +182,8 @@ public class Bandit_GOAP : GoapAgent, IDamageable
     void UpdateStats()
     {
         if (currentAction != null &&
-            (currentGoal.Name == "StayAlive" || currentGoal.Name == "NotDying"))
+            (currentGoal.Name == "StayAlive" || currentGoal.Name == "NotDying")
+            && beliefs["AgentIsRested"].Evaluate())
         {
             stamina -= 20;
             navMeshAgent.speed = runSpeed;
