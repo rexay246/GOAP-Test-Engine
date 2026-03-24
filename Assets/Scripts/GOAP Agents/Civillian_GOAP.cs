@@ -184,22 +184,22 @@ public class Civillian_GOAP : GoapAgent, IDamageable
             .Build());
 
         goals.Add(new AgentGoal.Builder("KeepStaminaUp")
-            .WithPriority(4)
+            .WithPriority(3)
             .WithDesiredEffect(beliefs["AgentIsRested"])
             .Build());
 
         goals.Add(new AgentGoal.Builder("StayAlive")
-            .WithPriority(3)
+            .WithPriority(5)
             .WithDesiredEffect(beliefs["AgentIsSafe"])
             .Build());
 
         goals.Add(new AgentGoal.Builder("NotDying")
-            .WithPriority(4)
+            .WithPriority(6)
             .WithDesiredEffect(beliefs["AgentIsHealthy"])
             .Build());
 
         goals.Add(new AgentGoal.Builder("KeepFoodUp")
-            .WithPriority(2)
+            .WithPriority(4)
             .WithDesiredEffect(beliefs["FoodStored"])
             .Build());
     }

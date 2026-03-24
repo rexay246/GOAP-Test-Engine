@@ -154,7 +154,7 @@ public class Bandit_GOAP : GoapAgent, IDamageable
             .Build());
 
         goals.Add(new AgentGoal.Builder("KeepHealthUp")
-            .WithPriority(2)
+            .WithPriority(3)
             .WithDesiredEffect(beliefs["AgentIsHealthy"])
             .Build());
 
@@ -164,17 +164,17 @@ public class Bandit_GOAP : GoapAgent, IDamageable
             .Build());
 
         goals.Add(new AgentGoal.Builder("SeekAndDestroy")
-            .WithPriority(3)
+            .WithPriority(4)
             .WithDesiredEffect(beliefs["KillCivillian"])
             .Build());
 
         goals.Add(new AgentGoal.Builder("Defend")
-            .WithPriority(4)
+            .WithPriority(5)
             .WithDesiredEffect(beliefs["KillGuard"])
             .Build());
 
         goals.Add(new AgentGoal.Builder("StayAlive")
-            .WithPriority(5)
+            .WithPriority(6)
             .WithDesiredEffect(beliefs["IsSafe"])
             .Build());
     }

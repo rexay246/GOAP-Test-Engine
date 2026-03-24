@@ -13,6 +13,12 @@ public class EnemySpawner : MonoBehaviour
 
     private GameObject prefabToSpawn; // 1. bandits, 2. civilians, 3. guards
 
+    private void Start()
+    {
+        prefabToSpawn = banditPrefab;
+        SpawningText.text = "Bandits";
+    }
+
     void OnClick(InputValue value)
     {
         if (value.isPressed)

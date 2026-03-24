@@ -64,12 +64,12 @@ public class Guard_GOAP : GoapAgent, IDamageable
 
         factory.AddBelief("CivillianInDanger", () => {
             return FindObjectsByType<Civillian_GOAP>(FindObjectsSortMode.None)
-                .Any(c => c != null && (c.health < 80 || (c.GetComponent<Sensor>()?.Target ?? false)));
+                .Any(c => c != null && (c.health < 70 || (c.GetComponent<Sensor>()?.Target ?? false)));
         });
 
         factory.AddLocationBelief("CivillianDangerLocation", 100f, () => {
             var threatenedCiv = FindObjectsByType<Civillian_GOAP>(FindObjectsSortMode.None)
-                .Where(c => c != null && c.alive && (c.health < 80 || (c.GetComponent<Sensor>()?.Target ?? false)))
+                .Where(c => c != null && c.alive && (c.health < 70 || (c.GetComponent<Sensor>()?.Target ?? false)))
                 .OrderBy(c => Vector3.Distance(transform.position, c.transform.position))
                 .FirstOrDefault();
 
@@ -156,17 +156,17 @@ public class Guard_GOAP : GoapAgent, IDamageable
             .Build());
 
         goals.Add(new AgentGoal.Builder("KeepStaminaUp")
-            .WithPriority(2)
+            .WithPriority(3)
             .WithDesiredEffect(beliefs["AgentIsRested"])
             .Build());
 
         goals.Add(new AgentGoal.Builder("SeekAndDestroy")
-            .WithPriority(4)
+            .WithPriority(5)
             .WithDesiredEffect(beliefs["AttackingPlayer"])
             .Build());
 
         goals.Add(new AgentGoal.Builder("Rescue")
-            .WithPriority(3)
+            .WithPriority(4)
             .WithDesiredEffect(beliefs["CivillianSecured"])
             .Build());
     }
