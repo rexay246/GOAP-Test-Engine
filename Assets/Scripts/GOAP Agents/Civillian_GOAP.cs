@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Assertions.Must;
@@ -24,6 +25,11 @@ public class Civillian_GOAP : GoapAgent, IDamageable
     protected CountdownTimer statsTimer;
     bool pickedUpFood = false;
 
+    [Header("Text")]
+    public TextMeshPro healthText;
+    public TextMeshPro staminaText;
+    public TextMeshPro goalText;
+
     protected override void SetupTimers()
     {
         statsTimer = new CountdownTimer(0.5f);
@@ -37,6 +43,13 @@ public class Civillian_GOAP : GoapAgent, IDamageable
 
     protected override void SetupBeliefs()
     {
+        if (hospital == null)
+            hospital = WorldData.Instance.hospital;
+        if (foodStorage == null)
+            foodStorage = WorldData.Instance.foodStorage;
+        if (fieldOfFood == null)
+            fieldOfFood = WorldData.Instance.fieldOfFood;
+
         beliefs = new Dictionary<string, AgentBelief>();
         BeliefFactory factory = new BeliefFactory(this, beliefs);
 
@@ -273,5 +286,12 @@ public class Civillian_GOAP : GoapAgent, IDamageable
         {
             Die();
         }
+    }
+
+    public void LateUpdate()
+    {
+        healthText.text = health.ToString();
+        staminaText.text = stamina.ToString();
+        goalText.text = currentGoal != null ? currentGoal.Name : "null";
     }
 }

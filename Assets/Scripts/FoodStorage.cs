@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public class FoodStorage : MonoBehaviour
@@ -6,6 +7,8 @@ public class FoodStorage : MonoBehaviour
     [SerializeField] private float startingFoodCount = 100;
     [SerializeField] private float maxFoodCount = 100;
     [SerializeField] private float currentFood;
+
+    public TextMeshPro NumOfFood;
 
     public event Action OnStorageFull = delegate { };
 
@@ -40,5 +43,10 @@ public class FoodStorage : MonoBehaviour
     public bool isFull()
     {
         return currentFood < maxFoodCount;
+    }
+
+    private void LateUpdate()
+    {
+        NumOfFood.text = currentFood.ToString();    
     }
 }

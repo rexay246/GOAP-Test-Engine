@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
@@ -22,6 +23,10 @@ public class Bandit_GOAP : GoapAgent, IDamageable
     private Civillian_GOAP[] civillians;
     private Civillian_GOAP currentTarget;
 
+    [Header("Text")]
+    public TextMeshPro healthText;
+    public TextMeshPro staminaText;
+    public TextMeshPro goalText;
     protected override void Start()
     {
         base.Start();
@@ -221,5 +226,11 @@ public class Bandit_GOAP : GoapAgent, IDamageable
         {
             Die();
         }
+    }
+    public void LateUpdate()
+    {
+        healthText.text = health.ToString();
+        staminaText.text = stamina.ToString();
+        goalText.text = currentAction != null ? currentAction.Name : "null";
     }
 }
